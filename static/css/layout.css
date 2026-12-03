@@ -1,0 +1,118 @@
+body { padding-left:0 }
+@media (min-width:1281px) {
+  body > :is(section, .footer) { padding-inline:var(--sidebar-width) }
+  .sidebar {
+    left: 1rem;
+    width: calc(var(--sidebar-width) - 2rem);
+    box-sizing: border-box;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: .5rem;
+    background: #fff;
+    border: 1px solid #e2dced;
+    border-radius: 1rem;
+    box-shadow: 0 4px 18px rgba(52, 33, 78, .07);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  body.past-cover .sidebar { visibility:visible; opacity:1 }
+}
+.cinema { background:#17121d; color:white }
+.cinema #reel {
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  aspect-ratio:auto;
+  border-radius:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:#19151e url("../images/posters/hero.jpg") center / cover no-repeat;
+}
+.cinema #reel > video { position:absolute;inset:0;width:100%;height:100% }
+.cinema #reel video { object-fit:cover }
+.cinema-brand {display:grid;justify-items:start;gap:.65rem;min-width:0}
+.cinema-logo {display:block;width:min(480px,60vw,100%);height:auto}
+.cinema-top {position:absolute;left:clamp(18px,5vw,88px);right:clamp(18px,5vw,88px)}
+.cinema-top {top:max(20px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.scene-name,.film-controls {background:#1a1425bf;backdrop-filter:blur(10px);border:1px solid #ffffff60;border-radius:999px}
+.scene-name {position:absolute;left:clamp(18px,5vw,88px);bottom:max(22px,env(safe-area-inset-bottom));padding:.32rem .92rem;font-size:1rem;font-weight:600;color:white}
+.film-controls {flex-shrink:0;display:flex;align-items:center;padding:2px 4px;margin-inline-start:auto}
+.film-controls button,.cinema #reel-toggle {position:static;border:0;background:transparent;color:white;padding:.15rem .4rem;min-width:42px;min-height:40px;font:inherit;cursor:pointer}
+.film-controls button:first-child,.film-controls button:last-child {font-size:25px;line-height:1}
+.cinema-title {pointer-events:none}
+.cinema-title h1 {margin:.55rem 0 1.25rem;color:white;line-height:1.16}
+.cinema-title h1 span {font-size:clamp(1.3rem,2.1vw,2.15rem);font-weight:520;letter-spacing:-.025em;text-shadow:0 1px 5px #19102480}
+.cinema-venue {font-size:1rem;color:#ede1ff;font-weight:650;letter-spacing:.035em}
+.cinema-links {display:flex;gap:.55rem;pointer-events:auto;width:max-content}
+.cinema-links a {color:white;border:1px solid #ffffff85;background:#1a142580;border-radius:999px;padding:.48rem 1.1rem;font-weight:600}
+.cinema-links a:first-child {background:#efe5ff;border-color:#efe5ff;color:#432072}
+.cinema-links a:hover,.film-controls button:hover {text-decoration:underline}
+.cinema :focus-visible {outline:3px solid #dfc5ff;outline-offset:2px}
+.paper-info .hero-container {margin:0 auto}
+@media(max-width:650px) {
+  .cinema-top {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .cinema-brand {display:contents}
+  .cinema-logo {grid-area:1 / 1;align-self:center}
+  .film-controls {grid-area:1 / 2}
+  .cinema-title {grid-area:2 / 1 / 3 / -1}
+  .cinema-title h1 span {display:block;max-width:32ch}
+  .cinema-title h1 span br {display:contents}
+  .cinema-title h1 span br::after {content:" "}
+}
+@media(max-height:480px) {
+  .cinema-title h1 {margin:.25rem 0 .55rem}
+  .cinema-title h1 span {font-size:1.15rem}
+}
+
+#chunk-demo .assembly-grid {max-width:64rem;margin-inline:auto;gap:1rem}
+#occlusion-view .tab-btn {font-size:.87rem;line-height:1.3;padding:.26rem .65rem}
+#occlusion-view .wipe img {width:100%;height:auto;object-fit:contain}
+#occlusion-view .wipe-label {
+  position:absolute;top:.5rem;padding:.2rem .55rem;border-radius:.35rem;
+  background:#241a35e6;color:white;font-size:.8rem;font-weight:600;line-height:1.4;
+  pointer-events:none;
+}
+#occlusion-view .wipe-label.ours {left:.5rem}
+#occlusion-view .wipe-label.variant {right:.5rem}
+#tbl-training-data caption {text-align:left;font-weight:650;padding:.8rem 0 .4rem;color:var(--color-primary-dark)}
+
+/* Match the lettering to the outlined MetroMesh wordmark. */
+.cinema-venue,
+.cinema-title h1 > span:not(.visually-hidden),
+.cinema-links a {
+  color:#432072;
+  -webkit-text-stroke:2px white;
+  paint-order:stroke fill;
+  text-shadow:none;
+}
+.cinema-venue,.cinema-links a { -webkit-text-stroke-width:1.5px }
+#occlusion-view .occlusion-references {grid-template-columns:minmax(0,1fr)}
+@media(min-width:701px){#occlusion-view {grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+.city-explorer {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.2rem;margin:1rem 0 1.6rem}
+.city-explorer figure {min-width:0;margin:0;background:white}
+.city-explorer figcaption {border-radius:.4rem;background:var(--color-primary-soft);color:var(--color-primary-dark);padding:.4rem .7rem;text-align:center;font-weight:600}
+.city-explorer .chunk-map {display:block;width:100%;height:clamp(330px,35vw,450px);margin:.55rem auto 0}
+.chunk-map .city-cells {fill:transparent;stroke:none;cursor:pointer}
+.chunk-marker rect {fill:#503374;stroke:white;stroke-width:4}
+.chunk-marker text {fill:white;font:650 31px var(--font-primary,sans-serif)}
+.chunk-inspector {display:flex;flex-direction:column}
+.city-explorer .chunk-detail {display:block;width:100%;height:clamp(210px,23vw,330px);margin:.55rem 0;object-fit:contain}
+.chunk-guide {display:flex;align-items:center;justify-content:center;gap:1rem;margin:auto 0 0}
+.chunk-plan {display:block;width:100px;height:100px;flex:none}
+.plan-cells rect {fill:#f2eff6;stroke:white;stroke-width:4;cursor:pointer;outline:none}
+.plan-cells rect:hover {fill:#e1d8ec}
+.plan-footprint,.overlap-swatch {fill:#e9af4e;background:#e9af4e}
+.plan-interior {fill:#8364aa}
+.plan-code {fill:white;font:650 37px var(--font-primary,sans-serif)}
+.chunk-plan:has(:focus-visible) .plan-footprint {stroke:#39205b;stroke-width:5}
+.chunk-guide-text {display:grid;gap:.15rem;text-align:left;color:var(--color-text-muted);font-size:.93rem;line-height:1.4}
+.chunk-guide-text strong {color:var(--color-text-main);font-size:1rem}
+.chunk-tower {justify-self:start;border:0;background:none;color:var(--color-primary);font:inherit;text-decoration:underline;text-underline-offset:.15em;padding:.12rem 0;cursor:pointer}
+.overlap-swatch {display:inline-block;width:.62em;height:.62em;border-radius:2px;margin-right:.38em}
+@media(max-width:620px){
+  .city-explorer {grid-template-columns:1fr;gap:1rem}
+  .city-explorer .chunk-map {height:auto;max-height:360px}
+  .city-explorer .chunk-detail {height:245px}
+}

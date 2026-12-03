@@ -1,0 +1,74 @@
+/* A control strip below the image keeps fine mesh details unobstructed. */
+.mesh-controls {
+  --accent: #6a40ba;
+  --rail: #ddd5ea;
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, .7vw, 12px);
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  color: #493466;
+  background: var(--player-surface);
+  border-radius: 0 0 .55rem .55rem;
+  font: 600 .8rem/1.2 var(--font-primary, sans-serif);
+}
+.mesh-controls button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  height: 30px;
+  min-width: 30px;
+  padding: 4px;
+  border: 0;
+  border-radius: .5rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.mesh-controls button:hover { background: #e9dff5 }
+.mesh-controls .mesh-play { color: white; background: var(--accent) }
+.mesh-controls .mesh-play:hover { background: #50308f }
+.mesh-controls svg { width: 17px; height: 17px }
+.mesh-controls :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.mesh-controls .mesh-seek {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1 1 3rem;
+  min-width: 20px;
+  height: 28px;
+  margin: 0 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.mesh-seek::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 8px;
+  background: linear-gradient(to right, var(--accent) var(--played,0%), var(--rail) var(--played,0%));
+}
+.mesh-seek::-moz-range-track { height: 4px; border-radius: 8px; background: var(--rail) }
+.mesh-seek::-moz-range-progress { height: 4px; border-radius: 8px; background: var(--accent) }
+.mesh-seek::-webkit-slider-thumb {
+  appearance: none; -webkit-appearance: none; margin-top: -4px; width: 12px; height: 12px;
+  border: 2px solid white; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent);
+}
+.mesh-seek::-moz-range-thumb {
+  width: 8px; height: 8px; border: 2px solid white; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 1px var(--accent);
+}
+.mesh-time { white-space: nowrap; font-variant-numeric: tabular-nums }
+.mesh-player { min-width: 0; --player-surface: #f6f2fa }
+.mesh-player > .vid { border-bottom-left-radius: 0; border-bottom-right-radius: 0 }
+.mesh-player > .vid.full { background: var(--player-surface) }
+.mesh-player > .vid.full video { object-fit: cover }
+.lightbox-player { width: min(92vw, 1600px); min-width: 0 }
+.lightbox-player video { display: block; width: 100%; max-height: 86vh; background: #17131d; border-radius: .55rem }
+.mesh-player:fullscreen {
+  display: flex; flex-direction: column; justify-content: center; align-items: stretch;
+  width: 100%; height: 100%; padding: clamp(8px,2vh,24px); background: #16121c; overflow: auto;
+}
+.mesh-player:fullscreen > .vid { width: 100%; aspect-ratio: auto; min-height: 0; flex: 1 }
+.mesh-player:fullscreen > .vid.full { background: transparent }
+.mesh-player:fullscreen > .vid.full video { object-fit: contain }

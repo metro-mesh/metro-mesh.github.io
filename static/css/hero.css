@@ -1,0 +1,66 @@
+/* The same paper heading sits over every clip in the opening reel. */
+[data-layout="overlay"] {
+  --hero-inset: clamp(14px, 3.5vw, 60px);
+  --fade-lead: clamp(55px, 15svh, 175px);
+  display: grid;
+  grid-template: minmax(0,1fr) auto / minmax(0,1fr);
+}
+.overlay-paper .paper-caption { display: contents }
+[data-layout="overlay"] :is(.overlay-paper, .media) { display: contents }
+[data-layout="overlay"] .media video { position: absolute; inset: 0 }
+[data-layout="overlay"] .paper-caption {
+  display: block;
+  grid-area: 2 / 1;
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--hero-inset) max(clamp(16px, 3svh, 36px), env(safe-area-inset-bottom));
+  text-align: center;
+  color: #392254;
+}
+[data-layout="overlay"] .paper-caption::before {
+  content: "";
+  position: absolute;
+  inset: calc(0px - var(--fade-lead)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), rgb(255 255 255 / 84%) var(--fade-lead), #fff 94%);
+}
+[data-layout="overlay"] .overlay-paper .identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-bottom: clamp(6px, 1svh, 14px);
+}
+[data-layout="overlay"] .overlay-paper .identity img {
+  display: block;
+  width: clamp(280px, 36vw, 600px);
+  max-width: 100%;
+  height: auto;
+}
+[data-layout="overlay"] .overlay-paper small { order: -1; color: #392254; font-size: clamp(1.1rem, 1.3vw, 1.4rem); font-weight: 650 }
+[data-layout="overlay"] .overlay-paper h1 {
+  margin: 0 auto;
+  color: inherit;
+  font-size: min(clamp(1.4rem, 2.75vw, 3.1rem), 4cqi);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+[data-layout="overlay"] .overlay-paper .method-phrase { display: block }
+.cinema [data-layout="overlay"] > .film-controls,
+[data-layout="overlay"] :is(.scene-name, figcaption) {
+  position: absolute;
+  z-index: 2;
+  top: max(var(--hero-inset), env(safe-area-inset-top));
+}
+.cinema [data-layout="overlay"] > .film-controls {
+  right: var(--hero-inset);
+}
+[data-layout="overlay"] :is(.scene-name, figcaption) {
+  left: var(--hero-inset);
+  bottom: auto;
+  max-width: calc(100% - 2 * var(--hero-inset) - 10.5rem);
+}

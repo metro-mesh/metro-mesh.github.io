@@ -129,7 +129,6 @@ let held = reducedMotion.matches;
 const toggle = document.querySelector('#reel-toggle');
 
 // BEXCO's descent is baked into the 30 fps clip.
-let fading = false;
 function syncReel() {
   activeClip.playbackRate = scene === 0 ? 1 : 1.3;
   if (visible && !held && !document.hidden && !document.querySelector('.lightbox.open')) {
@@ -145,21 +144,6 @@ function prepare(index) {
   if (standby.getAttribute('src') !== url) standby.src = url;
 }
 
-function preloadWhenBuffered() {
-  if (fading || requested !== null || !visible || held || document.hidden || activeClip.paused) return;
-  const now = activeClip.currentTime;
-  const ranges = activeClip.buffered;
-  for (let i = 0; i < ranges.length; i++) {
-    const end = ranges.end(i);
-    if (ranges.start(i) > now || end <= now) continue;
-    // Keep three seconds of wall-clock playback in reserve, or buffer to the end.
-    if (end - now >= 3 * activeClip.playbackRate || end >= activeClip.duration - 0.04) {
-      prepare((scene + 1) % scenes.length);
-    }
-    return;
-  }
-}
-
 function showReadyScene() {
   if (requested === null || standby.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
   const previous = activeClip;
@@ -172,18 +156,13 @@ function showReadyScene() {
   scene = requested;
   requested = null;
   document.querySelector('#scene-name').textContent = scenes[scene][0];
-  fading = !reducedMotion.matches;
   syncReel();
-  if (fading) {
-    const next = activeClip;
-    const finish = () => {
-      if (activeClip !== next) return;
-      fading = false;
-      preloadWhenBuffered();
-    };
-    next.animate([{opacity: 0}, {opacity: 1}], 180).finished.then(finish, finish);
+  const next = activeClip;
+  function preloadFollowing() {
+    if (activeClip === next && requested === null) prepare((scene + 1) % scenes.length);
   }
-
+  if (reducedMotion.matches) preloadFollowing();
+  else activeClip.animate([{opacity: 0}, {opacity: 1}], 180).finished.then(preloadFollowing, () => {});
 }
 
 function selectScene(index) {
@@ -198,11 +177,8 @@ for (const clip of [activeClip, standby]) {
   clip.addEventListener('playing', () => {
     if (clip !== activeClip) return;
     toggle.textContent = 'Pause';
-    preloadWhenBuffered();
+    if (requested === null && !standby.getAttribute('src')) prepare((scene + 1) % scenes.length);
   });
-  for (const event of ['progress', 'timeupdate']) {
-    clip.addEventListener(event, () => { if (clip === activeClip) preloadWhenBuffered(); });
-  }
   clip.addEventListener('ended', () => {
     if (clip === activeClip && requested === null) selectScene(scene + 1);
   });

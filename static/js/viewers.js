@@ -115,7 +115,7 @@ const reel = document.querySelector('#reel');
 let activeClip = document.querySelector('#reel-main');
 let standby = document.querySelector('#reel-standby');
 const scenes = [
-  ['BEXCO · Busan', 'hero/bexco_02'],
+  ['BEXCO · Busan', 'hero/bexco_descent'],
   ['Apartment complex', 'hero/apartment_01'],
   ['Residential area', 'hero/residential_04_new'],
   ['Convention center', 'hero/convention_01'],
@@ -128,26 +128,10 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let held = reducedMotion.matches;
 const toggle = document.querySelector('#reel-toggle');
 
-// Linear deceleration over four playback seconds, expressed in media time.
-const bexcoStartRate = 3;
-const bexcoDeceleration = (bexcoStartRate - 1) / 4;
-const bexcoDescentEnd = 4 * (bexcoStartRate + 1) / 2;
-const bexcoCut = bexcoDescentEnd + 4;
-let speedFrame;
-function setReelSpeed() {
-  let rate = 1.3;
-  if (scene === 0) rate = Math.sqrt(Math.max(1, bexcoStartRate ** 2 - 2 * bexcoDeceleration * activeClip.currentTime));
-  if (activeClip.playbackRate !== rate) activeClip.playbackRate = rate;
-}
-
-function animateDescent() {
-  if (scene !== 0 || activeClip.paused) return;
-  setReelSpeed();
-  if (activeClip.currentTime < bexcoDescentEnd) speedFrame = requestAnimationFrame(animateDescent);
-}
-
+// BEXCO's descent is baked into the 30 fps clip.
+let fading = false;
 function syncReel() {
-  setReelSpeed();
+  activeClip.playbackRate = scene === 0 ? 1 : 1.3;
   if (visible && !held && !document.hidden && !document.querySelector('.lightbox.open')) {
     activeClip.play().catch(() => {});
   } else {
@@ -159,6 +143,21 @@ function syncReel() {
 function prepare(index) {
   const url = 'static/videos/' + scenes[index][1] + '.mp4';
   if (standby.getAttribute('src') !== url) standby.src = url;
+}
+
+function preloadWhenBuffered() {
+  if (fading || requested !== null || !visible || held || document.hidden || activeClip.paused) return;
+  const now = activeClip.currentTime;
+  const ranges = activeClip.buffered;
+  for (let i = 0; i < ranges.length; i++) {
+    const end = ranges.end(i);
+    if (ranges.start(i) > now || end <= now) continue;
+    // Keep three seconds of wall-clock playback in reserve, or buffer to the end.
+    if (end - now >= 3 * activeClip.playbackRate || end >= activeClip.duration - 0.04) {
+      prepare((scene + 1) % scenes.length);
+    }
+    return;
+  }
 }
 
 function showReadyScene() {
@@ -173,13 +172,18 @@ function showReadyScene() {
   scene = requested;
   requested = null;
   document.querySelector('#scene-name').textContent = scenes[scene][0];
+  fading = !reducedMotion.matches;
   syncReel();
-  const next = activeClip;
-  function preloadFollowing() {
-    if (activeClip === next && requested === null) prepare((scene + 1) % scenes.length);
+  if (fading) {
+    const next = activeClip;
+    const finish = () => {
+      if (activeClip !== next) return;
+      fading = false;
+      preloadWhenBuffered();
+    };
+    next.animate([{opacity: 0}, {opacity: 1}], 180).finished.then(finish, finish);
   }
-  if (reducedMotion.matches) preloadFollowing();
-  else activeClip.animate([{opacity: 0}, {opacity: 1}], 180).finished.then(preloadFollowing, () => {});
+
 }
 
 function selectScene(index) {
@@ -193,16 +197,12 @@ for (const clip of [activeClip, standby]) {
   clip.addEventListener('loadeddata', () => { if (clip === standby) showReadyScene(); });
   clip.addEventListener('playing', () => {
     if (clip !== activeClip) return;
-    cancelAnimationFrame(speedFrame);
-    animateDescent();
     toggle.textContent = 'Pause';
-    if (!standby.getAttribute('src')) prepare((scene + 1) % scenes.length);
+    preloadWhenBuffered();
   });
-  clip.addEventListener('timeupdate', () => {
-    if (clip !== activeClip || scene !== 0) return;
-    setReelSpeed();
-    if (requested === null && clip.currentTime >= bexcoCut) selectScene(1);
-  });
+  for (const event of ['progress', 'timeupdate']) {
+    clip.addEventListener(event, () => { if (clip === activeClip) preloadWhenBuffered(); });
+  }
   clip.addEventListener('ended', () => {
     if (clip === activeClip && requested === null) selectScene(scene + 1);
   });

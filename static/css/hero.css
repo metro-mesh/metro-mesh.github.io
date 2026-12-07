@@ -64,3 +64,29 @@
   bottom: auto;
   max-width: calc(100% - 2 * var(--hero-inset) - 10.5rem);
 }
+
+.reel-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+}
+.reel-loading::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #ded3ef;
+  border-top-color: #673bb3;
+  border-radius: 50%;
+  animation: reel-spin .85s linear infinite;
+}
+@keyframes reel-spin { to { transform: rotate(1turn) } }
+@media (prefers-reduced-motion: reduce) {
+  .reel-loading::before { animation: none }
+}

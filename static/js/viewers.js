@@ -139,6 +139,11 @@ let visible = false;
 let held = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toggle = document.querySelector('#reel-toggle');
 const sceneName = document.querySelector('#scene-name');
+const loadingRing = reel.querySelector('.reel-loading');
+const dismissLoading = () => loadingRing.remove();
+firstClip.addEventListener('playing', dismissLoading, { once: true });
+firstClip.addEventListener('error', dismissLoading, { once: true });
+if (held || firstClip.error) dismissLoading();
 
 function prepare(index) {
   const clip = clips[index];
@@ -151,6 +156,7 @@ function syncReel() {
   if (visible && !held && !document.hidden && !document.querySelector('.lightbox.open')) {
     clip.play().catch(error => {
       if (clip === clips[scene] && error.name === 'NotAllowedError') {
+        dismissLoading();
         held = true;
         toggle.textContent = 'Play';
       }
@@ -162,6 +168,7 @@ function syncReel() {
 }
 
 function selectScene(index) {
+  dismissLoading();
   const previous = clips[scene];
   previous.pause();
   previous.style.visibility = 'hidden';
@@ -184,7 +191,7 @@ for (const clip of clips) {
     if (clip === clips[scene] && clip.ended) selectScene(scene + 1);
   });
 }
-toggle.onclick = () => { held = !held; syncReel(); };
+toggle.onclick = () => { held = !held; if (held) dismissLoading(); syncReel(); };
 document.querySelector('#scene-prev').onclick = () => selectScene(scene - 1);
 document.querySelector('#scene-next').onclick = () => selectScene(scene + 1);
 document.addEventListener('visibilitychange', syncReel);

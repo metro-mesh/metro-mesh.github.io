@@ -112,8 +112,7 @@ for (const demo of document.querySelectorAll('.drive-demo')) {
   position();
 }
 const reel = document.querySelector('#reel');
-let activeClip = document.querySelector('#reel-main');
-let standby = document.querySelector('#reel-standby');
+const firstClip = document.querySelector('#reel-main');
 const scenes = [
   ['BEXCO · Busan', 'hero/bexco_descent'],
   ['Apartment complex', 'hero/apartment_01'],
@@ -121,71 +120,73 @@ const scenes = [
   ['Convention center', 'hero/convention_01'],
   ['Amusement park', 'hero/amusement_02_new']
 ];
+// Keep each visited scene attached so reversing direction can reuse its buffer.
+const clips = scenes.map(([label, path], index) => {
+  if (index === 0) return firstClip;
+  const clip = document.createElement('video');
+  clip.muted = true;
+  clip.playsInline = true;
+  clip.preload = 'auto';
+  clip.poster = 'static/images/reel/' + path.split('/').pop() + '.webp';
+  clip.setAttribute('aria-label', label);
+  clip.setAttribute('aria-hidden', 'true');
+  clip.style.visibility = 'hidden';
+  firstClip.after(clip);
+  return clip;
+});
 let scene = 0;
-let requested = null;
 let visible = false;
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let held = reducedMotion.matches;
+let held = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toggle = document.querySelector('#reel-toggle');
-
-// BEXCO's descent is baked into the 30 fps clip.
-function syncReel() {
-  activeClip.playbackRate = scene === 0 ? 1 : 1.3;
-  if (visible && !held && !document.hidden && !document.querySelector('.lightbox.open')) {
-    activeClip.play().catch(() => {});
-  } else {
-    activeClip.pause();
-  }
-  toggle.textContent = activeClip.paused ? 'Play' : 'Pause';
-}
+const sceneName = document.querySelector('#scene-name');
 
 function prepare(index) {
-  const url = 'static/videos/' + scenes[index][1] + '.mp4';
-  if (standby.getAttribute('src') !== url) standby.src = url;
+  const clip = clips[index];
+  if (!clip.hasAttribute('src')) clip.src = 'static/videos/' + scenes[index][1] + '.mp4';
+  return clip;
 }
 
-function showReadyScene() {
-  if (requested === null || standby.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
-  const previous = activeClip;
-  activeClip = standby;
-  standby = previous;
-  previous.pause();
-  previous.after(activeClip);
-  activeClip.setAttribute('aria-hidden', 'false');
-  previous.setAttribute('aria-hidden', 'true');
-  scene = requested;
-  requested = null;
-  document.querySelector('#scene-name').textContent = scenes[scene][0];
-  syncReel();
-  const next = activeClip;
-  function preloadFollowing() {
-    if (activeClip === next && requested === null) prepare((scene + 1) % scenes.length);
+function syncReel() {
+  const clip = clips[scene];
+  if (visible && !held && !document.hidden && !document.querySelector('.lightbox.open')) {
+    clip.play().catch(error => {
+      if (clip === clips[scene] && error.name === 'NotAllowedError') {
+        held = true;
+        toggle.textContent = 'Play';
+      }
+    });
+  } else {
+    clip.pause();
   }
-  if (reducedMotion.matches) preloadFollowing();
-  else activeClip.animate([{opacity: 0}, {opacity: 1}], 180).finished.then(preloadFollowing, () => {});
+  toggle.textContent = held ? 'Play' : 'Pause';
 }
 
 function selectScene(index) {
-  requested = (index + scenes.length) % scenes.length;
-  if (requested === scene) { requested = null; return; }
-  prepare(requested);
-  showReadyScene();
+  const previous = clips[scene];
+  previous.pause();
+  previous.style.visibility = 'hidden';
+  previous.setAttribute('aria-hidden', 'true');
+  if (previous.readyState >= HTMLMediaElement.HAVE_METADATA) previous.currentTime = 0;
+  scene = (index + scenes.length) % scenes.length;
+  const clip = prepare(scene);
+  clip.style.visibility = 'visible';
+  clip.setAttribute('aria-hidden', 'false');
+  clip.playbackRate = scene === 0 ? 1 : 1.3;
+  sceneName.textContent = scenes[scene][0];
+  syncReel();
 }
 
-for (const clip of [activeClip, standby]) {
-  clip.addEventListener('loadeddata', () => { if (clip === standby) showReadyScene(); });
+for (const clip of clips) {
   clip.addEventListener('playing', () => {
-    if (clip !== activeClip) return;
-    toggle.textContent = 'Pause';
-    if (requested === null && !standby.getAttribute('src')) prepare((scene + 1) % scenes.length);
+    if (clip === clips[scene]) prepare((scene + 1) % scenes.length);
   });
   clip.addEventListener('ended', () => {
-    if (clip === activeClip && requested === null) selectScene(scene + 1);
+    if (clip === clips[scene] && clip.ended) selectScene(scene + 1);
   });
 }
-toggle.onclick = () => { held = !activeClip.paused; syncReel(); };
-document.querySelector('#scene-prev').onclick = () => selectScene((requested ?? scene) - 1);
-document.querySelector('#scene-next').onclick = () => selectScene((requested ?? scene) + 1);
+toggle.onclick = () => { held = !held; syncReel(); };
+document.querySelector('#scene-prev').onclick = () => selectScene(scene - 1);
+document.querySelector('#scene-next').onclick = () => selectScene(scene + 1);
 document.addEventListener('visibilitychange', syncReel);
 document.addEventListener('lightboxchange', syncReel);
 new IntersectionObserver(([entry]) => {

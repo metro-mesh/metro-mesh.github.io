@@ -140,9 +140,20 @@ let held = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toggle = document.querySelector('#reel-toggle');
 const sceneName = document.querySelector('#scene-name');
 const loadingRing = reel.querySelector('.reel-loading');
-const dismissLoading = () => loadingRing.remove();
-firstClip.addEventListener('playing', dismissLoading, { once: true });
-firstClip.addEventListener('error', dismissLoading, { once: true });
+let loadingTimer;
+function dismissLoading() {
+  clearTimeout(loadingTimer);
+  loadingRing.hidden = true;
+}
+
+function indicateLoading(clip) {
+  if (clip !== clips[scene] || !visible || held || document.hidden || clip.error) return;
+  clearTimeout(loadingTimer);
+  // Avoid flashing the ring when a preloaded scene starts immediately.
+  loadingTimer = setTimeout(() => {
+    if (clip === clips[scene]) loadingRing.hidden = false;
+  }, 150);
+}
 if (held || firstClip.error) dismissLoading();
 
 function prepare(index) {
@@ -154,6 +165,7 @@ function prepare(index) {
 function syncReel() {
   const clip = clips[scene];
   if (visible && !held && !document.hidden && !document.querySelector('.lightbox.open')) {
+    if (clip.paused || clip.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) indicateLoading(clip);
     clip.play().catch(error => {
       if (clip === clips[scene] && error.name === 'NotAllowedError') {
         dismissLoading();
@@ -162,6 +174,7 @@ function syncReel() {
       }
     });
   } else {
+    dismissLoading();
     clip.pause();
   }
   toggle.textContent = held ? 'Play' : 'Pause';
@@ -185,8 +198,12 @@ function selectScene(index) {
 
 for (const clip of clips) {
   clip.addEventListener('playing', () => {
-    if (clip === clips[scene]) prepare((scene + 1) % scenes.length);
+    if (clip !== clips[scene]) return;
+    dismissLoading();
+    prepare((scene + 1) % scenes.length);
   });
+  clip.addEventListener('waiting', () => { if (!clip.paused) indicateLoading(clip); });
+  clip.addEventListener('error', () => { if (clip === clips[scene]) dismissLoading(); });
   clip.addEventListener('ended', () => {
     if (clip === clips[scene] && clip.ended) selectScene(scene + 1);
   });

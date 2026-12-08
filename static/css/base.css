@@ -1212,6 +1212,10 @@ figure figcaption {
 }
 
 /* Two videos side by side */
+.lighting-analysis {
+    --caption-size: clamp(15px, 1.2vw, 16px);
+}
+
 .pair-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

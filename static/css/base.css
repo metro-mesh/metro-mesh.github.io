@@ -27,7 +27,7 @@
     --color-border-light: #f1f5f9;
 
     /* Layout */
-    --container-width: min(88vw, clamp(1125px, 125vh, 1240px));
+    --container-width: 1240px;
     --sidebar-width: 160px;
 }
 
@@ -88,13 +88,8 @@ p strong {
 /* Layout Components */
 .container,
 .teaser-container {
-    width: var(--container-width);
-    max-width: 100%;
+    width: min(var(--container-width), calc(100% - 32px));
     margin-inline: auto;
-}
-
-@media (max-width: 700px) {
-    :root { --container-width: calc(100% - 32px); }
 }
 
 .section {
@@ -213,7 +208,7 @@ p strong {
     font-weight: 700;
 }
 
-@media (width < 1460px) {
+@media (width < 1580px) {
     body {
         padding-left: 0;
     }

@@ -1,6 +1,6 @@
 body { padding-left:0 }
-@media (min-width:1460px) {
-  body > :is(section, .footer) { padding-inline:var(--sidebar-width) }
+/* The side rail fits outside the centered 1240px column at this width. */
+@media (min-width:1580px) {
   .sidebar {
     left: 1rem;
     width: calc(var(--sidebar-width) - 2rem);

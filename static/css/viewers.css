@@ -13,6 +13,15 @@
 .path-controls input {flex:1;accent-color:var(--color-primary)}
 .drive-demo {display:block}.drive-inputs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
 .drive-inputs figure { min-width:0;margin:0 }.drive-inputs figure>img,.route,.drive-inputs .vid {aspect-ratio:16/10;width:100%;height:auto;border-radius:.45rem;overflow:hidden}
+.drive-inputs figcaption {
+  margin-top: .55rem;
+  color: var(--color-text-main);
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 .drive-depth video {object-fit:cover}.route {position:relative}.route img,.route svg {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 .drive-output {margin-top:.7rem}.drive-output .vid {max-width:100%;margin:0}.drive-switch {margin-bottom:.45rem}
 #app-light .drive-output {margin-top:calc(.7rem + 6px)}
@@ -23,7 +32,7 @@
 .dataset-view img {display:block;margin:auto;height:clamp(180px,28vw,300px);max-width:100%;object-fit:contain}.dataset-view figcaption {margin-top:.7rem}
 #data-explorer details {margin:1rem 0}#data-explorer summary {cursor:pointer;color:var(--color-primary-dark);font-weight:650}
 #comparison .compare img {object-fit:contain}
-@media(max-width:600px){.texture-grid{grid-template-columns:1fr}.path-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}.path-grid figcaption,.drive-inputs figcaption{font-size:.85rem}.keyrow{grid-template-columns:1fr 1fr}.tab-bar.v3bar{gap:.3rem}.drive-inputs{gap:.3rem}.texture-grid img{max-height:300px;object-fit:contain}}
+@media(max-width:600px){.texture-grid{grid-template-columns:1fr}.path-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}.path-grid figcaption{font-size:.85rem}.keyrow{grid-template-columns:1fr 1fr}.tab-bar.v3bar{gap:.3rem}.drive-inputs{gap:.3rem}.texture-grid img{max-height:300px;object-fit:contain}}
 
 .hero-authors .author-row { display:flex; flex:0 0 100%; flex-wrap:wrap; justify-content:center; gap:.2rem 1rem }
 .sidebar::before,.sidebar::after,.sidebar-dot {display:none}

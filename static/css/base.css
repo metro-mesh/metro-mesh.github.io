@@ -26,7 +26,7 @@
     --color-border: #e2e8f0;
     --color-border-light: #f1f5f9;
 
-    --body-copy-size: 1.2rem;
+    --body-copy-size: 1.3rem;
     --caption-size: clamp(17px, 1.5vw, 20px);
     --media-caption-size: clamp(15px, 1.2vw, 16px);
 
@@ -119,7 +119,7 @@ p strong {
 }
 
 .subsection-title {
-    font-size: 1.35rem;
+    font-size: 1.5rem;
     font-weight: 600;
     margin-top: 3rem;
     margin-bottom: 1rem;
@@ -468,7 +468,7 @@ p strong {
 }
 
 .tldr-text {
-    font-size: 1.25rem;
+    font-size: var(--body-copy-size);
     color: var(--color-text-main);
     font-weight: 500;
     line-height: 1.625;
@@ -1043,7 +1043,7 @@ table.results td.muted {
 
 /* ---------------- Abstract ---------------- */
 .abstract-text {
-    font-size: 1.25rem;
+    font-size: var(--body-copy-size);
     color: var(--color-text-main);
     text-align: left;
     line-height: 1.625;
@@ -1131,12 +1131,7 @@ table.results td.muted {
 }
 
 @media (max-width: 768px) {
-    :root { --body-copy-size: 1rem; }
-
-    .abstract-text,
-    .tldr-text {
-        font-size: 1.05rem;
-    }
+    :root { --body-copy-size: 1.1rem; }
 }
 
 
@@ -1219,7 +1214,9 @@ figure figcaption {
 /* Two videos side by side */
 .lighting-analysis,
 .drive-inputs,
-.path-grid {
+.path-grid,
+.texture-grid,
+.bench-overview {
     --caption-size: var(--media-caption-size);
 }
 

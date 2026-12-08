@@ -140,19 +140,42 @@ let held = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toggle = document.querySelector('#reel-toggle');
 const sceneName = document.querySelector('#scene-name');
 const loadingRing = reel.querySelector('.reel-loading');
-let loadingTimer;
+const minLoadingMs = 650;
+let loadingSince = performance.now();
+let hideTimer;
+let frameRequest;
+function cancelLoadingDismissal() {
+  clearTimeout(hideTimer);
+  if (frameRequest) {
+    frameRequest.clip.cancelVideoFrameCallback(frameRequest.id);
+    frameRequest = null;
+  }
+}
 function dismissLoading() {
-  clearTimeout(loadingTimer);
+  cancelLoadingDismissal();
   loadingRing.hidden = true;
 }
 
 function indicateLoading(clip) {
   if (clip !== clips[scene] || !visible || held || document.hidden || clip.error) return;
-  clearTimeout(loadingTimer);
-  // Avoid flashing the ring when a preloaded scene starts immediately.
-  loadingTimer = setTimeout(() => {
-    if (clip === clips[scene]) loadingRing.hidden = false;
-  }, 150);
+  cancelLoadingDismissal();
+  if (loadingRing.hidden) loadingSince = performance.now();
+  loadingRing.hidden = false;
+}
+
+function dismissOnPlayback(clip) {
+  if (loadingRing.hidden || clip.paused || clip.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return;
+  cancelLoadingDismissal();
+  function frameReady() {
+    frameRequest = null;
+    // Give the label time to be read without delaying playback or navigation.
+    hideTimer = setTimeout(dismissLoading, Math.max(0, minLoadingMs - (performance.now() - loadingSince)));
+  }
+  if (clip.requestVideoFrameCallback) {
+    frameRequest = { clip, id: clip.requestVideoFrameCallback(frameReady) };
+  } else {
+    frameReady();
+  }
 }
 if (held || firstClip.error) dismissLoading();
 
@@ -199,7 +222,7 @@ function selectScene(index) {
 for (const clip of clips) {
   clip.addEventListener('playing', () => {
     if (clip !== clips[scene]) return;
-    dismissLoading();
+    dismissOnPlayback(clip);
     prepare((scene + 1) % scenes.length);
   });
   clip.addEventListener('waiting', () => { if (!clip.paused) indicateLoading(clip); });

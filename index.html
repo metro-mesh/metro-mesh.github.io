@@ -22,9 +22,9 @@
     <!-- Fonts & Icons (same as the SWM template) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="static/css/base.css">
+    <link rel="stylesheet" href="static/css/base.css?v=wide-body">
     <link rel="stylesheet" href="static/css/viewers.css">
-    <link rel="stylesheet" href="static/css/layout.css">
+    <link rel="stylesheet" href="static/css/layout.css?v=wide-body">
     <link rel="stylesheet" href="static/css/hero.css?v=ring-label">
     <link rel="stylesheet" href="static/css/video-player.css">
 </head>
@@ -114,7 +114,7 @@
                 </div>
                 <div class="author-row">
                     <span><a href="https://cvlab.kaist.ac.kr/members/faculty" target="_blank" rel="noopener noreferrer">Seungryong Kim</a><sup>1</sup></span>
-                    <span><a href="https://wityworks.com/" target="_blank" rel="noopener noreferrer">Jin-Hwa Kim</a><sup>2,3</sup></span>
+                    <span><a href="https://wityworks.com/" target="_blank" rel="noopener noreferrer">Jin-Hwa Kim</a><sup>†2,3</sup></span>
                 </div>
             </div>
             <div class="hero-affiliations">
@@ -122,7 +122,10 @@
                 <span><sup>2</sup>NAVER AI Lab</span>
                 <span><sup>3</sup>SNU AIIS</span>
             </div>
-            <div class="hero-notes"><span>* Work done during an internship at NAVER AI Lab</span></div>
+            <div class="hero-notes">
+                <span>* Work done during an internship at NAVER AI Lab</span>
+                <span>† Corresponding author</span>
+            </div>
 
             <!-- TODO: links. Remove "disabled" once a link is live. -->
             <div class="hero-buttons">
@@ -385,7 +388,7 @@
     </section>
 
     <section id="results" class="section">
-        <div class="container wide">
+        <div class="container">
             <h2 class="section-title">Quantitative Results</h2>
             <div class="view-picker">
                 <div class="tab-bar v3bar" role="group" aria-label="Quantitative Results: input views per chunk">
@@ -1965,8 +1968,8 @@
     <!-- ===================== Data ===================== -->
     <!-- ===================== Abstract ===================== -->
     <!-- ===================== Citation ===================== -->
-    <script src="static/js/page.js"></script>
-    <script src="static/js/viewers.js?v=ring2"></script>
+    <script src="static/js/page.js?v=wide-body"></script>
+    <script src="static/js/viewers.js?v=loading-frame"></script>
     <script src="static/js/video-player.js"></script>
     <script src="static/images/bexco-gt-chunks/regions.js"></script>
     <script src="static/js/chunk-city.js"></script>

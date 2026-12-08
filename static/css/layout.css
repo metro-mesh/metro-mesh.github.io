@@ -1,5 +1,5 @@
 body { padding-left:0 }
-@media (min-width:1281px) {
+@media (min-width:1460px) {
   body > :is(section, .footer) { padding-inline:var(--sidebar-width) }
   .sidebar {
     left: 1rem;

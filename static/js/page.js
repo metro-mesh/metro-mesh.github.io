@@ -32,7 +32,7 @@ function initScrollSpy() {
             const relativeTop = active.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
             sidebar.style.setProperty('--active-position', `${relativeTop - 32}px`);
             // keep the active item visible in the horizontal (mobile) nav
-            if (window.innerWidth <= 1280) {
+            if (sidebar.scrollWidth > sidebar.clientWidth) {
                 sidebar.scrollTo({ left: active.offsetLeft - 24, behavior: 'smooth' });
             }
         });

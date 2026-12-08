@@ -431,7 +431,7 @@ p strong {
 
 /* ---------------- Teaser & TL;DR ---------------- */
 .tldr-box {
-    width: 100%;
+    width: min(100%, 72rem);
     margin: 0 auto;
     background-color: var(--color-bg-alt);
     border: 2px solid var(--color-primary);

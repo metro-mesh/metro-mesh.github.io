@@ -13,7 +13,6 @@
 .path-grid video,.texture-grid img { display:block;width:100%;border-radius:.5rem }
 .path-grid figcaption,.texture-grid figcaption { padding:.45rem 0 }
 .path-controls input {flex:1;accent-color:var(--color-primary)}
-#applications .tab-bar { justify-content: flex-start; }
 #applications .tab-group > .tab-bar { margin-bottom: clamp(18px, 2vw, 28px); }
 .drive-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2vw, 30px); }
 .drive-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(9px, 1.5vw, 20px); }

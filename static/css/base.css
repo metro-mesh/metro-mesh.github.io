@@ -26,6 +26,8 @@
     --color-border: #e2e8f0;
     --color-border-light: #f1f5f9;
 
+    --caption-size: clamp(17px, 1.5vw, 20px);
+
     /* Layout */
     --container-width: 1240px;
     --sidebar-width: 160px;
@@ -506,7 +508,7 @@ video.lazy-video:not(.loaded) {
 .figure-caption {
     display: block;
     text-align: center;
-    font-size: 0.9rem;
+    font-size: var(--caption-size);
     font-weight: 600;
     color: var(--color-text-main);
     margin-top: 0.5rem;
@@ -515,7 +517,7 @@ video.lazy-video:not(.loaded) {
 .video-caption {
     display: block;
     text-align: center;
-    font-size: 1.15rem;
+    font-size: var(--caption-size);
     line-height: 1.5;
     color: var(--color-text-muted);
     margin-top: 0.35rem;
@@ -667,7 +669,7 @@ video.lazy-video:not(.loaded) {
 
 .result-card-caption {
     padding: 0.65rem 0.85rem;
-    font-size: 1.15rem;
+    font-size: var(--caption-size);
     color: var(--color-text-muted);
     line-height: 1.5;
 }
@@ -763,6 +765,8 @@ video.lazy-video:not(.loaded) {
     background: #fff;
 }
 
+table caption { font-size: var(--caption-size); }
+
 table.results {
     width: 100%;
     border-collapse: collapse;
@@ -837,7 +841,7 @@ table.results td.muted {
 }
 
 .table-note {
-    font-size: 0.85rem;
+    font-size: var(--caption-size);
     color: var(--color-text-muted);
     margin-top: 0.6rem;
     margin-bottom: 0;
@@ -1170,9 +1174,12 @@ figure {
 
 figure figcaption {
     text-align: center;
-    font-size: 0.85rem;
+    font-size: var(--caption-size);
     color: var(--color-text-muted);
-    margin-top: 0.4rem;
+    margin-top: 0.55rem;
+    line-height: 1.4;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
 }
 
 /* Gallery (flythroughs) */

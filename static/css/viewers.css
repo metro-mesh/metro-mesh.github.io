@@ -4,6 +4,7 @@
 #reel-toggle { position:absolute; bottom:.65rem; right:.75rem; border:0; color:white; background:#271c3ed9; padding:.3rem .65rem; border-radius:.4rem; cursor:pointer }
 .keyrow,.path-grid,.texture-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:1rem; margin:1rem 0 }
 .keyrow p { display:flex; flex-direction:column; justify-content:center; margin:0; padding:.75rem 1rem; border-left:3px solid var(--color-primary-light); font-size:1rem; text-align:center }
+.keyrow p { text-wrap: balance }
 .keyrow strong,.texture-grid strong,.density-label { display:block;color:var(--color-primary-dark);font-size:1.15rem }
 .legend,.path-controls { display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;margin:.5rem 0 1rem }
 .legend { justify-content:center;font-size:.98rem }.legend span {white-space:nowrap}
@@ -15,7 +16,6 @@
 .drive-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2vw, 30px); }
 .drive-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(9px, 1.5vw, 20px); }
 .drive-inputs figure { min-width:0;margin:0 }.drive-inputs figure>img,.route,.drive-inputs .vid {aspect-ratio:16/10;width:100%;height:auto;border-radius:.45rem;overflow:hidden}
-.drive-inputs figcaption { color: var(--color-text-main); font-weight: 600; }
 .drive-depth video {object-fit:cover}.route {position:relative}.route img,.route svg {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 .drive-output .vid { max-width: 100%; margin: 0; }
 .drive-switch { margin-bottom: clamp(14px, 1.6vw, 22px); }
@@ -49,11 +49,10 @@
 }
 .plate-reference {grid-column:1}
 .plate-baselines {grid-column:3 / -1;grid-template-columns:subgrid}
-.comparison-hint {font-size:var(--caption-size);color:var(--color-text-muted)}
+.comparison-hint {color:var(--color-text-muted)}
 .plate figure,.benchmark-gallery figure {margin:0}
 .plate figure {display:grid;grid-row:span 2;grid-template-rows:subgrid;min-width:0}
-.plate figcaption {align-content:center}
-.plate figcaption {text-align:center;background:var(--color-primary-soft);padding:.25rem;margin-bottom:.25rem;border-radius:4px;font-weight:600}
+.plate figcaption {align-content:center;text-align:center;font-size:var(--body-copy-size);background:var(--color-primary-soft);padding:.25rem;margin-bottom:.25rem;border-radius:4px;font-weight:600}
 .plate img,.wipe img {display:block;width:100%;height:auto}
 .plate figure > img,.plate .wipe {aspect-ratio:1;border-radius:.35rem}
 .plate figure > img,.plate .wipe img {object-fit:cover}

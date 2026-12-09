@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="static/css/base.css?v=reading-size">
-    <link rel="stylesheet" href="static/css/viewers.css?v=driving-640">
+    <link rel="stylesheet" href="static/css/viewers.css?v=agentic-labels">
     <link rel="stylesheet" href="static/css/layout.css?v=labels-2">
     <link rel="stylesheet" href="static/css/hero.css?v=ring-label">
     <link rel="stylesheet" href="static/css/video-player.css">
@@ -78,6 +78,10 @@
         <a href="#comparison" class="sidebar-item">
             <div class="sidebar-dot"></div>
             <span class="sidebar-label">Qualitative</span>
+        </a>
+        <a href="#agent-comparison" class="sidebar-item">
+            <div class="sidebar-dot"></div>
+            <span class="sidebar-label">Agentic Comparison</span>
         </a>
         <a href="#results" class="sidebar-item">
             <div class="sidebar-dot"></div>
@@ -384,6 +388,84 @@
                     </div>
                 </div>
             </div></div></div>
+    </section>
+
+    <section id="agent-comparison" class="section" aria-labelledby="agent-comparison-title">
+        <div class="container">
+            <h2 class="section-title" id="agent-comparison-title">MetroMesh vs. Agentic Baseline</h2>
+            <p>For each scene, we ran MetroMesh and Astra with the same number of input images, depth maps, and camera poses.</p>
+            <div class="tab-bar v3bar" role="group" aria-label="Choose a BEXCO camera path">
+                <button type="button" class="tab-btn active" data-choice="agent-scene-1" aria-controls="agent-scene-1" aria-pressed="true">South approach</button>
+                <button type="button" class="tab-btn" data-choice="agent-scene-2" aria-controls="agent-scene-2" aria-pressed="false">Northeast orbit</button>
+                <button type="button" class="tab-btn" data-choice="agent-scene-3" aria-controls="agent-scene-3" aria-pressed="false">East façade pass</button>
+            </div>
+            <table class="agent-videos" aria-label="Paired video comparisons">
+                <thead>
+                    <tr>
+                        <th scope="col">MetroMesh (Ours)</th>
+                        <th scope="col">Agentic Baseline (Astra)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="agent-scene-1">
+                        <td>
+                            <video width="1280" height="720" muted loop playsinline preload="none"
+                                aria-label="MetroMesh, BEXCO south approach"
+                                poster="static/images/posters/agent-comparison/bexco-05-ours.jpg"
+                                data-src="static/videos/agent-comparison/bexco-05-ours.mp4"></video>
+                        </td>
+                        <td>
+                            <video width="1280" height="720" muted loop playsinline preload="none"
+                                aria-label="Astra, BEXCO south approach"
+                                poster="static/images/posters/agent-comparison/bexco-05-astra.jpg"
+                                data-src="static/videos/agent-comparison/bexco-05-astra.mp4"></video>
+                        </td>
+                    </tr>
+                    <tr id="agent-scene-2" hidden>
+                        <td>
+                            <video width="1280" height="720" muted loop playsinline preload="none"
+                                aria-label="MetroMesh, BEXCO northeast orbit"
+                                poster="static/images/posters/agent-comparison/bexco-06-ours.jpg"
+                                data-src="static/videos/agent-comparison/bexco-06-ours.mp4"></video>
+                        </td>
+                        <td>
+                            <video width="1280" height="720" muted loop playsinline preload="none"
+                                aria-label="Astra, BEXCO northeast orbit"
+                                poster="static/images/posters/agent-comparison/bexco-06-astra.jpg"
+                                data-src="static/videos/agent-comparison/bexco-06-astra.mp4"></video>
+                        </td>
+                    </tr>
+                    <tr id="agent-scene-3" hidden>
+                        <td>
+                            <video width="1280" height="720" muted loop playsinline preload="none"
+                                aria-label="MetroMesh, BEXCO east façade pass"
+                                poster="static/images/posters/agent-comparison/bexco-07-ours.jpg"
+                                data-src="static/videos/agent-comparison/bexco-07-ours.mp4"></video>
+                        </td>
+                        <td>
+                            <video width="1280" height="720" muted loop playsinline preload="none"
+                                aria-label="Astra, BEXCO east façade pass"
+                                poster="static/images/posters/agent-comparison/bexco-07-astra.jpg"
+                                data-src="static/videos/agent-comparison/bexco-07-astra.mp4"></video>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <figure class="agent-runtime">
+                <figcaption>Full-city mesh generation time on Bexco-bench</figcaption>
+                <ul>
+                    <li>
+                        <div class="agent-time-label"><span>MetroMesh-Fast (Ours)</span><strong>33.1 min</strong></div>
+                        <div class="agent-time-track" aria-hidden="true"><span style="--minutes: 33.1"></span></div>
+                    </li>
+                    <li>
+                        <div class="agent-time-label"><span>Agentic Baseline (Astra)</span><strong>2 h 29 min</strong></div>
+                        <div class="agent-time-track" aria-hidden="true"><span style="--minutes: 149"></span></div>
+                    </li>
+                </ul>
+                <p class="table-note">Both methods use 4 aerial views per chunk. The MetroMesh-Fast time includes remeshing on a single NVIDIA H100.</p>
+            </figure>
+        </div>
     </section>
 
     <section id="results" class="section">
@@ -1982,8 +2064,8 @@
     <!-- ===================== Abstract ===================== -->
     <!-- ===================== Citation ===================== -->
     <script src="static/js/page.js?v=wide-body"></script>
-    <script src="static/js/viewers.js?v=loading-frame"></script>
-    <script src="static/js/video-player.js"></script>
+    <script src="static/js/viewers.js?v=agent-scenes"></script>
+    <script src="static/js/video-player.js?v=agent-scenes"></script>
     <script src="static/images/bexco-gt-chunks/regions.js"></script>
     <script src="static/js/chunk-city.js"></script>
 </body>

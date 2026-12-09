@@ -17,6 +17,25 @@ for (const picker of document.querySelectorAll('.view-picker')) {
     for (const panel of panels) panel.hidden = panel.dataset.resultViews !== views;
   });
 }
+const agentComparison = document.querySelector('#agent-comparison');
+if (agentComparison) {
+  const scenes = agentComparison.querySelectorAll('.agent-videos tbody tr');
+  choices(agentComparison, (_, sceneId) => {
+    for (const row of scenes) {
+      const hide = row.id !== sceneId;
+      if (row.hidden === hide) continue;
+      row.hidden = hide;
+      if (hide) {
+        for (const video of row.querySelectorAll('video')) {
+          video.pause();
+          if (video.readyState) video.currentTime = 0;
+        }
+      } else {
+        row.querySelector('video').dispatchEvent(new Event('clipchange'));
+      }
+    }
+  });
+}
 // One divider position per viewer, shared by mouse, touch and keyboard input.
 for (const viewer of document.querySelectorAll('#comparison [data-result-views], #chunk-demo, #occlusion-view')) {
   const ranges = [...viewer.querySelectorAll('.wipe input')];

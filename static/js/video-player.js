@@ -100,7 +100,7 @@
     }
     function shouldPlay() {
       const openBox = document.querySelector('.lightbox.open');
-      return !document.hidden && !held && !host.closest('.tab-panel:not(.active)') &&
+      return !document.hidden && !host.hidden && !held && !host.closest('.tab-panel:not(.active)') &&
         (lightbox ? openBox === lightbox : inView && !openBox);
     }
     function updatePlayback(replay = false) {
@@ -145,6 +145,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.drive-demo').forEach(demo =>
       attachPlayer(demo, [demo.querySelector('.drive-out video'), demo.querySelector('.drive-depth video')]));
+    document.querySelectorAll('.agent-videos tbody tr').forEach(row =>
+      attachPlayer(row, [...row.querySelectorAll('video')]));
     document.querySelectorAll('.path-grid').forEach(grid =>
       attachPlayer(grid.parentElement, [...grid.querySelectorAll('video')]));
     document.querySelectorAll('.vid').forEach(frame => {

@@ -18,6 +18,7 @@
 .drive-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(9px, 1.5vw, 20px); }
 .drive-inputs figure { min-width:0;margin:0 }.drive-inputs figure>img,.route,.drive-inputs .vid {aspect-ratio:16/10;width:100%;height:auto;border-radius:.45rem;overflow:hidden}
 .drive-depth video {object-fit:cover}.route {position:relative}.route img,.route svg {width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.drive-output { width: min(100%, 720px); justify-self: center; }
 .drive-output .vid { max-width: 100%; margin: 0; }
 .drive-switch { margin-bottom: clamp(14px, 1.6vw, 22px); }
 .v3bar {flex-wrap:wrap;margin:.75rem 0}.arch-diagram {position:relative;background:white}.arch-diagram img {width:100%}

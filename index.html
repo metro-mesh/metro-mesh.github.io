@@ -127,10 +127,9 @@
                 <span>† Corresponding author</span>
             </div>
 
-            <!-- TODO: links. Remove "disabled" once a link is live. -->
             <div class="hero-buttons">
-                <span class="btn btn-outline disabled" aria-disabled="true"><i class="fa-solid fa-file-pdf"></i> Paper</span>
-                <span class="btn btn-outline disabled" aria-disabled="true"><i class="fa-solid fa-book-open" aria-hidden="true"></i> arXiv</span>
+                <a href="https://arxiv.org/pdf/2612.13005" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Paper</a>
+                <a href="https://arxiv.org/abs/2612.13005" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book-open" aria-hidden="true"></i> arXiv</a>
                 <a href="#video" class="btn btn-outline">
                     <i class="fa-solid fa-video"></i> Full Video
                 </a>
@@ -1938,7 +1937,6 @@
     <section id="citation" class="citation-section">
         <div class="container">
             <h2 class="section-title" style="font-size: 1.5rem; border: none; margin-bottom: 1rem;">Citation</h2>
-            <!-- TODO: update BibTeX key and venue -->
             <div class="citation-block">
                 <button onclick="copyBibtex()" class="citation-copy-btn">
                     <i class="fa-regular fa-copy"></i> Copy
@@ -1946,8 +1944,11 @@
 <pre class="citation-code"><code id="bibtex-code">@misc{metromesh2026,
   title     = {{MetroMesh}: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion},
   author    = {Minkyung Kwon and Youngjin Shin and Jooho Son and Sangoh Kim and Seungryong Kim and Jin-Hwa Kim},
-  howpublished = {arXiv preprint},
-  year      = {2026}
+  year          = {2026},
+  eprint        = {2612.13005},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.13005}
 }</code></pre>
             </div>
         </div>
